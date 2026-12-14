@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Sample Student\", \"register_number\": \"TEST2027001\", \"email\": \"sample.student@example.com\", \"password\": \"StrongPass123\", \"department\": \"IT\", \"year\": 4, \"phone\": \"9876543210\"}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"sample.student@example.com\", \"password\": \"StrongPass123\"}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Current user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "List students (admin)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Create student (admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"register_number\": \"TEST2027002\", \"name\": \"Second Student\", \"email\": \"second@example.com\", \"department\": \"CSE\", \"year\": 3, \"phone\": \"9876543211\"}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      }
+    }
+  ]
+}
