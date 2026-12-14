@@ -9,6 +9,14 @@ async function start() {
     throw new Error('JWT_SECRET must be set and contain at least 32 characters');
   }
 
+  // Check Railway database environment variables
+  console.log('DB CHECK:', {
+    host: process.env.DB_HOST || 'MISSING',
+    port: process.env.DB_PORT || 'MISSING',
+    user: process.env.DB_USER ? 'SET' : 'MISSING',
+    database: process.env.DB_NAME || 'MISSING'
+  });
+
   // Check database connection
   await pool.query('SELECT 1');
   console.log('Database connected successfully');
